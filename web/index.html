@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- 本機對話檔案檢索。以清楚的對象分區、原文閱讀與來源核對為主；不使用雲端資產或瀏覽器儲存。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>對話檔案・本機搜尋</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" data-screen-label="對話搜尋">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="對話檔案首頁"><span class="brand-symbol" aria-hidden="true">≋</span><span>對話檔案<small>LOCAL ARCHIVE</small></span></a>
+      <div class="sidebar-heading">選擇對象 <span id="chatCount">0</span></div>
+      <nav id="chatList" class="chat-list" aria-label="聊天室"></nav>
+      <div class="sidebar-foot"><span class="status-dot"></span><span>本機唯讀・無登入保護<br><small id="archiveCount">正在讀取檔案…</small></span></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-head"><div><span class="eyebrow">找回對話，保留出處</span><h1 id="pageTitle">搜尋對話紀錄</h1><p id="pageSubtitle">先選擇對象，再用日期或關鍵字縮小範圍。</p></div><span class="local-badge"><span class="status-dot"></span>原始檔維持不變</span></header>
+      <form id="searchForm" class="search-area" novalidate>
+        <div class="keyword-row"><label class="keyword-field"><span class="search-symbol" aria-hidden="true"></span><input id="keyword" type="search" autocomplete="off" maxlength="300" placeholder="搜尋關鍵字、單號或金額" aria-label="關鍵字"></label><button id="searchButton" class="primary-button" type="submit">搜尋</button></div>
+        <div class="filter-row"><div class="date-filters"><label>開始日期<input id="startDate" type="date" aria-label="開始日期"></label><span class="date-divider">—</span><label>結束日期<input id="endDate" type="date" aria-label="結束日期"></label></div><label class="sort-label">排序<select id="sortOrder" aria-label="排序"><option value="newest">最新在前</option><option value="oldest">最早在前</option></select></label><button type="button" id="clearFilters" class="text-button">清除條件</button></div>
+        <div class="search-hint">空格分開可同時搜尋多個詞；不輸入關鍵字也能依日期瀏覽。</div>
+        <p id="formError" class="error-text" role="alert" hidden></p>
+      </form>
+
+      <div class="content-grid">
+        <section class="results-panel" aria-label="搜尋結果">
+          <div class="results-toolbar"><h2 id="resultsTitle">等待搜尋</h2><span id="resultsMeta" aria-live="polite"></span></div>
+          <div id="results" class="result-list" aria-live="polite"><div class="empty-state initial-state"><div class="empty-symbol" aria-hidden="true">⌕</div><h3>選擇對象，開始查找</h3><p>每則結果都能展開前後文，<br>並核對手機、電腦與舊檔的原始記錄。</p><div class="empty-steps"><span>01 選對象</span><span>02 查紀錄</span><span>03 看來源</span></div></div></div>
+          <div id="pagination" class="pagination" hidden><button id="prevPage" type="button" class="secondary-button">上一頁</button><span id="pageLabel"></span><button id="nextPage" type="button" class="secondary-button">下一頁</button></div>
+        </section>
+
+        <section id="detailPanel" class="detail-panel" aria-label="訊息內容與來源">
+          <div id="detailEmpty" class="detail-empty"><span class="detail-empty-rule"></span><h3>把一則訊息放回完整脈絡</h3><p>點選左側結果，查看前後文、<br>原始版本與來源行號。</p><span class="detail-empty-caption">原文與整併說明分開呈現</span></div>
+          <div id="detailContent" hidden>
+            <div class="detail-header"><button id="closeDetail" type="button" class="text-button back-button">← 返回結果</button><div class="detail-title-row"><div><span id="detailChat" class="eyebrow"></span><h2 id="detailDate"></h2></div><button id="copyReference" type="button" class="secondary-button">複製引用</button></div><p id="messageReference" class="message-reference"></p></div>
+            <div class="detail-tabs" role="tablist" aria-label="檢視方式"><button id="contextTab" role="tab" aria-selected="true" type="button" data-tab="context">前後文</button><button id="sourceTab" role="tab" aria-selected="false" type="button" data-tab="sources">原始來源與版本</button><button id="notesTab" role="tab" aria-selected="false" type="button" data-tab="notes">整併說明</button></div>
+            <div id="contextView" class="detail-view"><div class="context-controls"><span>顯示前後文</span><select id="contextSize" aria-label="前後文筆數"><option value="5">前後各5則</option><option value="10">前後各10則</option><option value="20">前後各20則</option></select></div><div id="orderNotice" class="notice" hidden>這一分鐘的各版順序不同；畫面沿用整併順序，原版次序仍可在來源中核對。</div><div id="matchedVersion" hidden></div><div id="contextMessages" class="context-messages"></div></div>
+            <div id="sourcesView" class="detail-view" hidden><div id="sourceChoices" class="source-choices"></div><div id="sourceContent"></div></div>
+            <div id="notesView" class="detail-view" hidden><h3>整併說明</h3><p class="muted">以下是編製註記，與聊天原文分開保存。</p><div id="notesContent" class="notes-content"></div><div class="small-note">沒有LINE原始訊息ID與媒體實體；圖片、檔案或相簿的標記與順序，可供文字核對，無法證明實體內容相同。</div></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

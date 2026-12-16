@@ -1,0 +1,8 @@
+[project]
+name = "line-chat-search"
+version = "1.0.0"
+description = "Local, read-only SQLite FTS5 search tool for exported LINE chat logs with multi-source version alignment."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []

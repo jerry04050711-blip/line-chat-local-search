@@ -1,0 +1,41 @@
+# 個人聊天紀錄與建置產物（切勿提交到版本庫）
+data/
+config.json
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+logs/
+*.log
+
+# Python 與系統暫存檔
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# 發行僅允許以下路徑。新增檔案前請確認不含私人資料。
+*
+!*/
+!/.gitignore
+!/LICENSE
+!/README.md
+!/app.py
+!/build_db.py
+!/config.example.json
+!/examples/sample-exports/sample-chat-desktop.txt
+!/examples/sample-exports/sample-chat-phone.txt
+!/pyproject.toml
+!/query.py
+!/search_service.py
+!/start.command
+!/tests/test_search.py
+!/web/app.js
+!/web/index.html
+!/web/style.css

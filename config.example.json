@@ -1,0 +1,37 @@
+{
+  "app_id": "line-chat-search-v1",
+  "port": 4456,
+  "db_path": "data/archive.sqlite3",
+  "receipt_path": "data/build_receipt.json",
+  "source_kind_labels": {
+    "phone": "手機版",
+    "desktop": "電腦版",
+    "backup": "舊備份",
+    "legacy": "舊版匯出"
+  },
+  "source_kind_priority": [
+    "phone",
+    "desktop",
+    "backup",
+    "legacy"
+  ],
+  "chats": [
+    {
+      "chat_id": "project-team",
+      "label": "專案討論群",
+      "kind": "group",
+      "sources": [
+        {
+          "source_id": "project-team-phone",
+          "kind": "phone",
+          "path": "examples/sample-exports/sample-chat-phone.txt"
+        },
+        {
+          "source_id": "project-team-desktop",
+          "kind": "desktop",
+          "path": "examples/sample-exports/sample-chat-desktop.txt"
+        }
+      ]
+    }
+  ]
+}
